@@ -17,15 +17,15 @@
   --serif: "Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
   --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
 }
-html[lang="zh"] {
+html:lang(zh) {
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-html[lang="ko"] {
+html:lang(ko) {
   --serif: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
   --sans: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
-html[lang="en"] {
+html:lang(en) {
   --serif: "Shippori Mincho", Georgia, "Times New Roman", serif;
   --sans: "Helvetica Neue", Arial, sans-serif;
 }
@@ -73,14 +73,20 @@ p { margin: 0 0 1.2em; }
 
 .header-right { display: flex; align-items: center; gap: 18px; }
 .lang-switch { display: flex; font-size: 12px; }
-.lang-switch button {
+.lang-switch a,
+.global-nav .lang-switch a {
+  display: inline-block; position: static;
   background: none; border: 0; cursor: pointer; padding: 4px 8px;
   font: inherit; color: var(--ink-soft); letter-spacing: .05em;
   border-right: 1px solid var(--line);
 }
-.lang-switch button:last-child { border-right: 0; }
-.lang-switch button.is-current { color: var(--brand); font-weight: 700; }
-.lang-switch button:hover { color: var(--accent); }
+.global-nav .lang-switch a::after { display: none; }
+.lang-switch a:last-child,
+.global-nav .lang-switch a:last-child { border-right: 0; }
+.lang-switch a.is-current,
+.global-nav .lang-switch a.is-current { color: var(--brand); font-weight: 700; }
+.lang-switch a:hover,
+.global-nav .lang-switch a:hover { color: var(--accent); }
 
 .btn-reserve {
   display: inline-block; white-space: nowrap;
@@ -123,8 +129,8 @@ p { margin: 0 0 1.2em; }
   background: linear-gradient(to left, rgba(0,0,0,.55), rgba(0,0,0,0) 50%),
               linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 30%);
 }
-html[lang="en"] .hero::after,
-html[lang="ko"] .hero::after {
+html:lang(en) .hero::after,
+html:lang(ko) .hero::after {
   background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 60%);
 }
 .hero-copy {
@@ -136,15 +142,15 @@ html[lang="ko"] .hero::after {
   white-space: nowrap;
 }
 /* 英語・韓国語は横組で表示 */
-html[lang="en"] .hero-copy,
-html[lang="ko"] .hero-copy {
+html:lang(en) .hero-copy,
+html:lang(ko) .hero-copy {
   writing-mode: horizontal-tb; white-space: normal;
   top: auto; bottom: 14vh; left: 40px; right: auto; transform: none;
   max-width: min(620px, 88vw); text-align: left;
   letter-spacing: .06em; line-height: 1.7;
   font-size: clamp(22px, 2.4vw, 34px);
 }
-html[lang="en"] .hero-copy { letter-spacing: .02em; }
+html:lang(en) .hero-copy { letter-spacing: .02em; }
 .hero-caption { position: absolute; z-index: 2; left: 40px; bottom: 32px; }
 .hero-caption p { margin: 0; font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif; line-height: 1.8; }
 .hero-name { font-size: 13px; letter-spacing: .3em; }
@@ -326,8 +332,8 @@ body.is-locked { overflow: hidden; }
   .hero { min-height: 480px; }
   .hero-copy { right: 7vw; font-size: 22px; letter-spacing: .2em; }
   /* 英語は指定の改行位置を保てるよう少し小さく */
-  html[lang="en"] .hero-copy { font-size: 18px; }
-  html[lang="en"] .hero-copy, html[lang="ko"] .hero-copy { left: 16px; }
+  html:lang(en) .hero-copy { font-size: 18px; }
+  html:lang(en) .hero-copy, html:lang(ko) .hero-copy { left: 16px; }
   .hero-caption { left: 16px; bottom: 20px; }
   .hero-name { font-size: 11px; }
   .hero-credit { font-size: 9px; }
@@ -359,8 +365,8 @@ body.is-locked { overflow: hidden; }
   .hero { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); }
   /* 3枚目の街並み：縦画面では中央より右寄りを見せる */
   .hero-slide--street { background-position: 72% center; }
-  html[lang="ja"] .hero-copy,
-  html[lang="zh"] .hero-copy {
+  html:lang(ja) .hero-copy,
+  html:lang(zh) .hero-copy {
     right: 6vw; letter-spacing: .2em; line-height: 2.1;
     /* 上は24px、下は左下の表記と「Scroll」に重ならないよう96px空ける */
     top: 24px; transform: none;
@@ -371,8 +377,8 @@ body.is-locked { overflow: hidden; }
 @media (orientation: landscape) and (max-height: 500px) {
   /* 横置き：写真の枠を画面の高さに収める（はみ出していたのを解消） */
   .hero { min-height: 0; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); }
-  html[lang="ja"] .hero-copy,
-  html[lang="zh"] .hero-copy {
+  html:lang(ja) .hero-copy,
+  html:lang(zh) .hero-copy {
     right: 6vw; letter-spacing: .12em; line-height: 2;
     /* 15文字 × 1.12 = 16.8。上下12pxずつ余白 */
     font-size: calc((100svh - var(--header-h) - 24px) / 16.8);
