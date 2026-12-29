@@ -259,6 +259,19 @@ html:lang(en) .hero-copy { letter-spacing: .02em; }
 .access-info dt { font-family: var(--serif); color: var(--brand); padding-right: 28px; white-space: nowrap; }
 .access-info dd { margin: 0; font-size: 14px; }
 
+/* ---------- ご宿泊案内・よくあるご質問 ---------- */
+.guide { background: var(--paper-2); }
+.faq { background: var(--white); }
+.guide-info { max-width: 960px; margin: 0 auto; }
+.guide-info dt, .guide-info dd { border-color: #d3c9b9; }
+.guide-info a { color: var(--brand-dark); text-decoration: underline; text-underline-offset: 4px; }
+.faq-list {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 56px;
+  max-width: 1080px; margin: 0 auto;
+}
+.faq-item h3 { font-size: 17px; line-height: 1.7; letter-spacing: .06em; margin-bottom: 8px; color: var(--brand-dark); }
+.faq-item p { margin: 0; font-size: 14px; }
+
 /* ---------- Contact ---------- */
 .contact-boxes {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
@@ -349,6 +362,10 @@ body.is-locked { overflow: hidden; }
 
 
   .access-inner { grid-template-columns: 1fr; gap: 32px; }
+  .guide-info { grid-template-columns: 1fr; }
+  .guide-info dt { padding: 14px 0 0; border-bottom: 0; }
+  .guide-info dd { padding: 2px 0 14px; }
+  .faq-list { grid-template-columns: 1fr; gap: 32px; }
   .contact-boxes { grid-template-columns: 1fr; }
   .contact-value { font-size: 19px; }
 }
