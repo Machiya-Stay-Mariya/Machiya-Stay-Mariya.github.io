@@ -5,6 +5,7 @@
 /* ---------- 設定（URLが決まったらここを書き換えてください） ---------- */
 const CONFIG = {
   bookingUrl: "https://airbnb.jp/h/2026mariya", // 予約サイト（Airbnb）のURL
+  analyticsId: "G-VTVQYZG8HH", // Googleアナリティクスの測定ID
 };
 
 /* ---------- 言語ページ ----------
@@ -25,11 +26,13 @@ document.querySelectorAll(".lang-switch a[hreflang]").forEach((a) => {
 
 // 日本語トップだけ：旧形式の ?lang=en のリンクと、以前に選んだ言語を各言語ページへ案内する
 // （検索エンジンや初めての訪問者はそのまま日本語ページを表示する）
+let isRedirecting = false;
 if (document.documentElement.lang === "ja") {
   const fromUrl = new URLSearchParams(location.search).get("lang");
   const cameFromSite = document.referrer.startsWith(location.origin);
   const target = LANG_PAGES[fromUrl] ? fromUrl : (!cameFromSite ? storageGet("mariya-lang") : null);
   if (target && target !== "ja" && LANG_PAGES[target]) {
+    isRedirecting = true;
     location.replace(LANG_PAGES[target] + location.hash);
   } else if (fromUrl) {
     history.replaceState(null, "", location.pathname + location.hash);
@@ -140,3 +143,36 @@ if ("IntersectionObserver" in window) {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- アクセス解析（Googleアナリティクス） ----------
+   ・本番サイトだけで計測する（手元での確認は数えない）
+   ・広告用の機能は使わない。欧州からの訪問では Cookie を保存しない
+   ・予約リンクのクリックを「booking_click」として記録する
+     link_id … header：上部のボタン ／ guide：宿泊案内のリンク ／ contact：お問い合わせ欄のボタン */
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+
+const adsOff = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+gtag("consent", "default", { ...adsOff, analytics_storage: "granted" });
+gtag("consent", "default", {
+  ...adsOff,
+  analytics_storage: "denied",
+  region: [
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV",
+    "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+  ],
+});
+gtag("js", new Date());
+gtag("config", CONFIG.analyticsId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+
+document.querySelectorAll(".js-booking-link").forEach((a) => {
+  const place = a.closest(".site-header") ? "header" : a.closest("#guide") ? "guide" : "contact";
+  a.addEventListener("click", () => gtag("event", "booking_click", { link_id: place, link_url: a.href }));
+});
+
+if (location.hostname === "2026mariya.com" && !isRedirecting) {
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.analyticsId;
+  document.head.appendChild(tag);
+}

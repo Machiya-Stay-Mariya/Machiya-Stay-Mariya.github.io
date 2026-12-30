@@ -301,6 +301,10 @@ html:lang(en) .hero-copy { letter-spacing: .02em; }
 }
 .footer-logo { height: 4.5rem; width: auto; margin: 0 auto 1.75rem; }
 .site-footer p { margin: 0 0 0.375rem; }
+.footer-note { max-width: 45rem; margin: 1.75rem auto 0; font-size: 0.75rem; }
+.footer-note summary { cursor: pointer; }
+.footer-note p { margin-top: 0.75rem; text-align: left; }
+.footer-note a { text-decoration: underline; text-underline-offset: 3px; }
 .copyright { margin-top: 2rem !important; font-size: 0.6875rem; letter-spacing: .2em; opacity: .7; }
 
 /* ---------- 平面図の拡大表示（クリックで表示／もう一度クリックで閉じる） ---------- */
